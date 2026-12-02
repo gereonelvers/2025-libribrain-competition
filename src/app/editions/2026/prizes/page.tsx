@@ -47,8 +47,8 @@ export default function PrizesPage2026() {
             <hr />
 
             <p>
-              We aim to announce the final standings, winners and prizes by <strong>1 December 2026</strong>{' '}
-              (see the <Link href="/blog/competition-closed-verification-and-write-ups/">announcement</Link>).
+              <strong>The 2026 winners have been announced.</strong> See the 
+              <Link href="/blog/2026-winners-and-what-we-learned/">final standings and prizes</Link>.
               For reference, see the <Link href="/editions/2025/prizes/">2025 winners</Link>.
             </p>
           </div>

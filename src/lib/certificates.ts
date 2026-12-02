@@ -1,21 +1,25 @@
-// Client for the 2025 certificate service (see ../../certificate-service in the
-// competition workspace). The API never returns personal data: claims require
-// the participant's email *and* team name, and only team-level facts come back.
+// Client for the certificate service (repository pnpl-certificate-service), which
+// serves the 2025 and 2026 editions. The API never returns personal data: a claim
+// needs the team name plus the participant's email (2025) or Kaggle username (2026),
+// and only team-level facts come back.
 
 export const CERTIFICATES_API = (
   process.env.NEXT_PUBLIC_CERTIFICATES_API ?? 'https://certificates.libribrain.com'
 ).replace(/\/$/, '');
 
 export type CertificateKind = 'participation' | 'winner';
+export type Edition = 2025 | 2026;
 
 export interface PublicCertificate {
   id: string;
-  edition: 2025;
+  edition: Edition;
   team: string;
   kind: CertificateKind;
   text: string;
   tracks: string[];
   awards: string[];
+  /** Results the organisers reproduced (2026 only), e.g. "Deep track · BalAcc@10 0.72776". */
+  verified?: string[];
   /** YYYY-MM-DD */
   issueDate: string;
 }
@@ -44,11 +48,16 @@ async function readError(res: Response, fallback: string): Promise<never> {
   throw new CertificateApiError(message, res.status);
 }
 
-export async function claimCertificate(email: string, team: string): Promise<ClaimResult> {
+/** 2025 teams claim with the email of their EvalAI account, 2026 teams with a member's Kaggle username. */
+export type ClaimRequest =
+  | { edition: 2025; email: string; team: string }
+  | { edition: 2026; username: string; team: string };
+
+export async function claimCertificate(request: ClaimRequest): Promise<ClaimResult> {
   const res = await fetch(`${CERTIFICATES_API}/api/certificates/claim`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, team }),
+    body: JSON.stringify(request),
   });
   if (!res.ok) await readError(res, 'The certificate service is currently unavailable. Please try again later.');
   return (await res.json()) as ClaimResult;
@@ -83,7 +92,9 @@ export function formatIssueDate(iso: string): string {
 // https://www.linkedin.com/help/linkedin/answer/a520739
 
 /** Canonical verification URL, independent of which hostname serves the site. */
-export const CANONICAL_VERIFY_URL = 'https://libribrain.com/editions/2025/certificates/verify/';
+export function canonicalVerifyUrl(edition: Edition): string {
+  return `https://libribrain.com/editions/${edition}/certificates/verify/`;
+}
 
 /** Shown as the issuing organisation. If the lab/competition has a LinkedIn
  *  company page, set LINKEDIN_ORGANIZATION_ID to its numeric ID instead — the
@@ -98,7 +109,7 @@ export function linkedInAddToProfileUrl(cert: PublicCertificate): string {
     name: `${certificateTitle(cert.kind)} — PNPL Competition ${cert.edition}`,
     issueYear: year,
     issueMonth: String(Number(month)),
-    certUrl: `${CANONICAL_VERIFY_URL}?id=${cert.id}`,
+    certUrl: `${canonicalVerifyUrl(cert.edition)}?id=${cert.id}`,
     certId: cert.id,
   });
   if (LINKEDIN_ORGANIZATION_ID) params.set('organizationId', LINKEDIN_ORGANIZATION_ID);

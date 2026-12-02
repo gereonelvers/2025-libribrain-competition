@@ -29,6 +29,7 @@ const navItems2026 = [
   { label: 'Submit', href: '/editions/2026/submit/' },
   { label: 'Papers', href: '/editions/2026/workshop-papers/' },
   { label: 'Publications', href: '/editions/2026/publications/' },
+  { label: 'Certificates', href: '/editions/2026/certificates/' },
   { label: 'Organisers', href: '/editions/2026/organisers/' },
   { label: 'FAQ', href: '/editions/2026/faq/' },
 ];

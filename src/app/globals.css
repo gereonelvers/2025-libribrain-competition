@@ -1084,3 +1084,217 @@ body {
 .ovmi-preset-group .ovmi-presets {
   margin: 0.6rem 0 0;
 }
+
+/* ═══════════════════════════════════════
+   2026 WINNERS AND POSTMORTEM POST (pm26)
+   Widgets embedded in the blog post with <!-- PM26:name -->
+   ═══════════════════════════════════════ */
+
+.pm26 {
+  --pm-ink: #0a0a0a;
+  --pm-ink2: #4a4755;
+  --pm-muted: #8a8794;
+  --pm-line: #e8e6ee;
+  --pm-soft: #faf9fd;
+  --pm-brain: #6250d6;
+  --pm-timing: #eb6834;
+  --pm-prior: #2a78d6;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--pm-ink);
+}
+
+.pm26-figure {
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--pm-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.pm26-figure__head { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.9rem; }
+.pm26-figure__title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.pm26-figure__subtitle { font-size: 13.5px; line-height: 1.5; color: var(--pm-ink2); }
+.pm26-figure__note { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--pm-line); font-size: 12.5px; line-height: 1.55; color: var(--pm-muted); }
+.pm26-svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Sideways scrolling for figures and tables wider than a phone screen. overflow-y stays hidden so the wrapper never
+   becomes a vertical scroll container, and nothing inside sets touch-action: on iOS Safari either one can stop a
+   vertical swipe from scrolling the page. */
+.pm26-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+
+.prose-custom .pm26 p { margin: 0; }
+.prose-custom .pm26 .pm26-readout {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--pm-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pm-ink2);
+  min-height: 3.2em;
+}
+
+/* legend */
+.pm26-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-bottom: 0.8rem; font-size: 12.5px; color: var(--pm-ink2); }
+.pm26-legend__item { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pm26-legend__rect { width: 12px; height: 12px; border-radius: 3px; }
+.pm26-legend__dot { width: 11px; height: 11px; border-radius: 50%; }
+.pm26-legend__line { width: 16px; height: 2px; }
+
+/* segmented controls */
+.pm26-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-bottom: 0.9rem; }
+.pm26-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border: 1px solid var(--pm-line); border-radius: 10px; background: var(--pm-soft); }
+.pm26-seg button {
+  padding: 0.38rem 0.75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--pm-ink2);
+  cursor: pointer;
+}
+.pm26-seg button:hover { color: var(--pm-ink); }
+.pm26-seg button.is-on { background: #fff; color: var(--pm-ink); font-weight: 700; box-shadow: 0 1px 2px rgba(20, 16, 40, 0.14); }
+.pm26-seg button:focus-visible, .pm26-bars__seg:focus-visible { outline: 2px solid var(--pm-brain); outline-offset: 2px; }
+
+/* numbers table (table view of a chart) */
+.pm26-numbers { margin-top: 0.8rem; font-size: 12.5px; }
+.pm26-numbers summary { cursor: pointer; color: var(--accent-dark); width: fit-content; }
+.prose-custom .pm26 .pm26-numbers table { margin: 0.6rem 0 0; font-size: 12.5px; }
+.prose-custom .pm26 .pm26-numbers th,
+.prose-custom .pm26 .pm26-numbers td { padding: 0.35rem 0.6rem; white-space: nowrap; }
+.prose-custom .pm26 .pm26-numbers th { font-size: 11px; }
+
+/* stats */
+.pm26-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 2rem 0; }
+.pm26-stat { padding: 1rem 1rem 0.9rem; border: 1px solid var(--pm-line); border-radius: 14px; background: var(--pm-soft); }
+.pm26-stat__value { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.pm26-stat__label { margin-top: 0.3rem; font-size: 13.5px; color: var(--pm-ink); }
+.pm26-stat__sub { margin-top: 0.15rem; font-size: 12px; color: var(--pm-muted); }
+
+/* standings */
+.pm26-winners { display: grid; gap: 1rem; margin: 2rem 0; }
+.pm26-board { border: 1px solid var(--pm-line); border-radius: 14px; overflow: hidden; background: #fff; }
+.pm26-board__head { display: grid; grid-template-columns: minmax(150px, 0.8fr) 1.6fr; gap: 0.75rem 1.25rem; align-items: end; padding: 1rem 1.15rem; background: var(--pm-soft); border-bottom: 1px solid var(--pm-line); }
+.pm26-board--empty .pm26-board__head { border-bottom: 0; }
+.pm26-board__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pm-brain); }
+.prose-custom .pm26 .pm26-board__title { margin: 0.15rem 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+.prose-custom .pm26 .pm26-board__blurb { font-size: 13.5px; line-height: 1.5; color: var(--pm-ink2); }
+.prose-custom .pm26 .pm26-board__foot { padding: 0.7rem 1.15rem 0.85rem; border-top: 1px solid var(--pm-line); font-size: 12.5px; line-height: 1.55; color: var(--pm-muted); }
+.prose-custom .pm26 .pm26-standing { margin: 0; width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.prose-custom .pm26 .pm26-standing th,
+.prose-custom .pm26 .pm26-standing td { border: 0; border-bottom: 1px solid var(--pm-line); padding: 0.7rem 0.75rem; text-align: left; vertical-align: middle; }
+.prose-custom .pm26 .pm26-standing tr:last-child td { border-bottom: 0; }
+.prose-custom .pm26 .pm26-standing th { background: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--pm-muted); }
+.prose-custom .pm26 .pm26-standing th:first-child,
+.prose-custom .pm26 .pm26-standing td:first-child { padding-left: 1.15rem; width: 4.5rem; }
+.prose-custom .pm26 .pm26-standing th:last-child,
+.prose-custom .pm26 .pm26-standing td:last-child { padding-right: 1.15rem; }
+.prose-custom .pm26 .pm26-standing .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose-custom .pm26 .pm26-standing .team { font-weight: 700; }
+.prose-custom .pm26 .pm26-standing tr.is-ref td { color: var(--pm-muted); }
+.prose-custom .pm26 .pm26-standing tr.is-ref .team { font-weight: 500; }
+.pm26-rolldown { font-size: 12px; white-space: normal; display: inline-block; max-width: 11rem; line-height: 1.35; color: var(--pm-muted); }
+.pm26-place { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.pm26-place--1st { background: #fbeec2; color: #6b4e00; }
+.pm26-place--2nd { background: #e9eaee; color: #3d4250; }
+.pm26-place--3rd { background: #f4dfcf; color: #6e3d16; }
+.pm26-place--other { background: #f1eff6; color: var(--pm-ink2); }
+.pm26-citation { padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--pm-line); }
+.pm26-citation:last-child { border-bottom: 0; }
+.pm26-citation__who { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 15px; }
+.pm26-citation__prize { font-weight: 700; font-variant-numeric: tabular-nums; }
+.prose-custom .pm26 .pm26-citation p { margin-top: 0.25rem; font-size: 14px; line-height: 1.55; color: var(--pm-ink2); }
+
+/* cards (controls explainer) */
+.pm26-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+.pm26-card { padding: 0.9rem; border: 1px solid var(--pm-line); border-radius: 12px; background: var(--pm-soft); }
+.pm26-card__name { font-size: 15px; font-weight: 700; margin-bottom: 0.6rem; }
+.pm26-chip-row { display: grid; gap: 0.35rem; margin-bottom: 0.65rem; }
+.pm26-chip { display: flex; flex-direction: column; gap: 1px; padding: 0.4rem 0.65rem; border-radius: 8px; font-size: 13px; border: 1px solid transparent; }
+.pm26-chip em { font-style: normal; font-weight: 400; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pm-muted); }
+.pm26-chip.is-own { background: #fff; border-color: var(--pm-line); font-weight: 700; }
+.pm26-chip.is-other { background: #fff; border: 1px dashed #b9b5c6; color: var(--pm-ink2); }
+.prose-custom .pm26 .pm26-card p { font-size: 13px; line-height: 1.5; color: var(--pm-ink2); }
+.pm26-equations { display: grid; gap: 0.4rem; margin-top: 0.9rem; font-size: 13.5px; color: var(--pm-ink2); }
+.pm26-equations strong { color: var(--pm-ink); }
+.pm26-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.5rem; vertical-align: -1px; }
+
+.pm26-cards--two { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pm26-svg--fixed { min-width: 0 !important; }
+.prose-custom .pm26 .pm26-compare { margin: 1rem 0 0; width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.prose-custom .pm26 .pm26-compare th,
+.prose-custom .pm26 .pm26-compare td { border: 0; border-bottom: 1px solid var(--pm-line); padding: 0.55rem 0.6rem; text-align: left; vertical-align: top; line-height: 1.45; }
+.prose-custom .pm26 .pm26-compare thead th { background: #fff; font-size: 11px; letter-spacing: 0.06em; color: var(--pm-muted); }
+.prose-custom .pm26 .pm26-compare tbody th { background: #fff; width: 30%; font-size: 12.5px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--pm-ink2); }
+.prose-custom .pm26 .pm26-compare tr:last-child th,
+.prose-custom .pm26 .pm26-compare tr:last-child td { border-bottom: 0; }
+
+/* stacked bars */
+.pm26-bars { margin-bottom: 0.6rem; }
+.pm26-bars__axis-label,
+.pm26-bars__row,
+.pm26-bars__scale { display: grid; grid-template-columns: 128px minmax(0, 1fr) 84px; column-gap: 0.75rem; align-items: center; }
+.pm26-bars__axis-label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pm-muted); margin-bottom: 0.25rem; }
+.pm26-bars__axis-label span:last-child { text-align: right; }
+.pm26-bars__heading { margin: 0.7rem 0 0.25rem; font-size: 12.5px; font-weight: 700; color: var(--pm-ink2); }
+.pm26-bars__row { min-height: 30px; }
+.pm26-bars__name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm26-bars__track { position: relative; height: 30px; }
+.pm26-bars__grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--pm-line); }
+.pm26-bars__stack { position: absolute; inset: 6px 0; display: flex; align-items: stretch; gap: 2px; }
+.pm26-bars__seg { flex: none; padding: 0; border: 0; min-width: 2px; cursor: default; transition: opacity 0.15s; }
+.pm26-bars__seg:first-child { border-radius: 4px 0 0 4px; }
+.pm26-bars__seg:nth-last-child(2) { border-radius: 0 4px 4px 0; }
+.pm26-bars__total { margin-left: 6px; align-self: center; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--pm-ink2); }
+.pm26-bars__brain { text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pm26-bars__ci { display: block; font-size: 10.5px; font-weight: 400; color: var(--pm-muted); line-height: 1.2; white-space: nowrap; }
+.pm26-bars__scale { margin-top: 0.1rem; }
+.pm26-bars__scale > div { position: relative; height: 16px; }
+.pm26-bars__scale > div span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--pm-muted); }
+.pm26-tip {
+  position: absolute; bottom: calc(100% - 2px); transform: translateX(-50%);
+  z-index: 5; pointer-events: none; white-space: nowrap;
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 0.35rem 0.6rem; border-radius: 8px; background: #17141f; color: #fff; font-size: 12px; line-height: 1.35;
+}
+.pm26-tip span { color: #cfcbdc; font-size: 11.5px; }
+
+/* shuffle explainer */
+.pm26-shuffle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.pm26-shuffle__label { font-size: 12.5px; font-weight: 700; color: var(--pm-ink2); margin-bottom: 0.4rem; }
+.pm26-shuffle__rows { position: relative; }
+.pm26-shuffle__tile {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; padding: 0 0.7rem;
+  border: 1px solid var(--pm-line); border-radius: 8px; background: var(--pm-soft);
+  font-size: 13px; color: var(--pm-ink2);
+  transition: transform 0.7s cubic-bezier(.3, .7, .2, 1);
+}
+.pm26-shuffle__tile.is-mark { background: #fdeee6; border-color: var(--pm-timing); color: var(--pm-ink); font-weight: 700; }
+
+@media (max-width: 560px) {
+  .pm26-figure { padding: 1rem 0.85rem 0.85rem; }
+  .pm26-board__head { grid-template-columns: 1fr; align-items: start; }
+  .pm26-bars__axis-label, .pm26-bars__row, .pm26-bars__scale { grid-template-columns: 92px minmax(0, 1fr) 62px; column-gap: 0.5rem; }
+  .pm26-bars__name { font-size: 12px; }
+  .pm26-bars__total { display: none; }
+  /* standings become stacked rows: place | team | prize, then the two numbers underneath */
+  .prose-custom .pm26 .pm26-standing { display: block; font-size: 14px; }
+  .prose-custom .pm26 .pm26-standing thead { display: none; }
+  .prose-custom .pm26 .pm26-standing tbody { display: block; }
+  .prose-custom .pm26 .pm26-standing tr { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.5rem; row-gap: 0.3rem; align-items: center; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--pm-line); }
+  .prose-custom .pm26 .pm26-standing tr:last-child { border-bottom: 0; }
+  .prose-custom .pm26 .pm26-standing td { display: block; border: 0; padding: 0; width: auto; }
+  .prose-custom .pm26 .pm26-standing td:first-child { grid-row: 1 / 3; grid-column: 1; padding: 0; width: auto; align-self: start; }
+  .prose-custom .pm26 .pm26-standing td.team { grid-row: 1; grid-column: 2; }
+  .prose-custom .pm26 .pm26-standing td:last-child { grid-row: 1; grid-column: 3; padding: 0; text-align: right; }
+  .prose-custom .pm26 .pm26-standing td:nth-child(3) { grid-row: 2; grid-column: 2; text-align: left; }
+  .prose-custom .pm26 .pm26-standing td:nth-child(4) { grid-row: 2; grid-column: 3; text-align: right; }
+  .prose-custom .pm26 .pm26-standing td[data-label]::before { content: attr(data-label); display: block; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--pm-muted); white-space: normal; }
+  .pm26-rolldown { max-width: none; }
+  .pm26-shuffle__tile { font-size: 11.5px; padding: 0 0.4rem; }
+  .pm26-svg { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm26-shuffle__tile { transition: none; }
+}

@@ -3,6 +3,9 @@ import Footer from '../../components/Footer';
 import Citations from '../../components/Citations';
 import BlogPostCitation from '../../components/BlogPostCitation';
 import OVMIVisualizer from '../../components/OVMIVisualizer';
+import {
+  StatsRow, Winners, TwoTasks, TimingExplainer, ControlsExplainer, ScoreBreakdown, SingleWord, RankStability, PublicPrivate, ShuffleExplainer,
+} from '../../components/Postmortem2026';
 import Link from 'next/link';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { notFound } from 'next/navigation';
@@ -13,8 +16,29 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-// Posts can embed the interactive OVMI widget with this HTML comment in the markdown.
-const OVMI_VISUALIZER_MARKER = '<!-- OVMI_VISUALIZER -->';
+// Posts can embed interactive widgets with an HTML comment in the markdown:
+//   <!-- OVMI_VISUALIZER -->   the OVMI widget
+//   <!-- PM26:<name> -->       a widget from the 2026 winners and postmortem post
+const WIDGET_MARKER = /<!--\s*(OVMI_VISUALIZER|PM26:[a-z-]+)\s*-->/;
+
+const WIDGETS: Record<string, React.ComponentType> = {
+  OVMI_VISUALIZER: OVMIVisualizer,
+  'PM26:stats': StatsRow,
+  'PM26:winners': Winners,
+  'PM26:two-tasks': TwoTasks,
+  'PM26:timing-explainer': TimingExplainer,
+  'PM26:controls-explainer': ControlsExplainer,
+  'PM26:score-breakdown': ScoreBreakdown,
+  'PM26:single-word': SingleWord,
+  'PM26:rank-stability': RankStability,
+  'PM26:public-private': PublicPrivate,
+  'PM26:shuffle-explainer': ShuffleExplainer,
+};
+
+function renderWidget(marker: string, key: number) {
+  const Widget = WIDGETS[marker];
+  return Widget ? <Widget key={key} /> : null;
+}
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -24,11 +48,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  const hasOvmiVisualizer = post.content.includes(OVMI_VISUALIZER_MARKER);
-  const [contentBefore, ...contentAfterParts] = hasOvmiVisualizer
-    ? post.content.split(OVMI_VISUALIZER_MARKER)
-    : [post.content];
-  const contentAfter = contentAfterParts.join(OVMI_VISUALIZER_MARKER);
+  // split() with a capturing group alternates: html, marker, html, marker, ...
+  const parts = post.content.split(WIDGET_MARKER);
 
   return (
     <>
@@ -106,15 +127,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           margin: '0 auto'
         }}>
           <div className="prose-custom">
-            {hasOvmiVisualizer ? (
-              <>
-                <div dangerouslySetInnerHTML={{ __html: contentBefore }} />
-                <OVMIVisualizer />
-                <div dangerouslySetInnerHTML={{ __html: contentAfter }} />
-              </>
-            ) : (
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
-            )}
+            {parts.map((part, i) => (
+              i % 2 === 1
+                ? renderWidget(part, i)
+                : <div key={i} dangerouslySetInnerHTML={{ __html: part }} />
+            ))}
           </div>
 
           {post.selfCitation && (

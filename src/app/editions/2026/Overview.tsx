@@ -45,14 +45,14 @@ export default function Edition2026Overview() {
             <div style={{ position: 'relative', zIndex: 1 }}>
               <div style={{ marginBottom: '0.8rem' }}>
                 <span style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                  Timing shortcut review &middot; Verification re-opened
+                  Winners announced
                 </span>
               </div>
               <p style={{ margin: '0 0 1rem 0', fontSize: '16px', opacity: 0.85, lineHeight: 1.6 }}>
-                A <strong>timing shortcut</strong> may have contributed to many high-scoring submissions. Teams who want a second, brain-decoding model assessed, or who haven&apos;t yet submitted for verification, can email <a href="mailto:libribrain@robots.ox.ac.uk" style={{ color: '#fff' }}>libribrain@robots.ox.ac.uk</a> by <strong>15 November 2026 (AoE)</strong>. We still aim to announce winners by <strong>1 December 2026</strong>.
+                The <strong>winners of the 2026 PNPL Competition</strong> are announced. Read the results and how we decided them.
               </p>
               <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
-                <Link href="/blog/timing-shortcut-review-and-reopened-verification/" style={{
+                <Link href="/blog/2026-winners-and-what-we-learned/" style={{
                   fontSize: '13px',
                   color: '#1e1b4b',
                   textDecoration: 'none',
@@ -61,7 +61,7 @@ export default function Edition2026Overview() {
                   borderRadius: '6px',
                   fontWeight: 600
                 }}>
-                  Read the Announcement &rarr;
+                  See the Winners &rarr;
                 </Link>
                 <Link href="/editions/2026/leaderboard/" style={{
                   fontSize: '13px',

@@ -32,7 +32,8 @@ export default function LeaderboardPage2026() {
           }}>
             <strong>Submissions have closed.</strong> These are the public leaderboard standings. Final rankings use a
             separate holdout set and are subject to verification, and Kaggle&apos;s private leaderboard is not the final
-            outcome. We aim to announce the winners by 1 December 2026. To see how a new model would have
+            outcome. The final standings and winners are in the 
+            <Link href="/blog/2026-winners-and-what-we-learned/" style={{ color: '#7c3aed', fontWeight: 600 }}>winners announcement</Link>. To see how a new model would have
             scored, use the <Link href="/editions/2026/submit/" style={{ color: '#7c3aed', fontWeight: 600 }}>submission page</Link>.{' '}
             <Link href="/blog/competition-closed-verification-and-write-ups/" style={{
               color: '#7c3aed',
